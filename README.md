@@ -1,24 +1,13 @@
 # Strategic Commander
 
-An experimental native iPhone and iPad reimagining of the Palm OS space strategy game. Build factories and research facilities, send fleets between worlds, and defend your home planet. The interface adapts to the available screen and includes a battle replay inspired by the original.
+Experimental native iPhone and iPad space strategy game (Strat Cmd), with original Swift implementation. Economy, combat, map generation and opponent logic are approximations, rather than recovered original game logic. Multiplayer is not implemented.
 
-## Current status
+## 0.1.0 build 23
 
-This is an early reconstruction. The economy, combat, map generation, and computer opponent are approximations rather than recovered original game logic. Multiplayer is not implemented. Artwork and gameplay continue to change.
+This icon-update release uses the recovered build-23 source snapshot and approved icon. The original build used the build-22 project with a build-number override. This rights-clean build preserves the gameplay source and generated planet portraits but omits unused historical raster fighter references; the in-game fighter uses the SwiftUI vector drawing. Historical original-art references and private delivery records are excluded. The installed signed package is retained separately and is not byte-identical to this unsigned release.
 
-The source and experimental **0.1.0 build 22** contain inline fleet orders, turn reports, a scalable fighter sprite, native toolbar controls, pinch zoom, selectable 12/16/20/24-planet new games, facility selling with visible refunds, per-planet production, and an inline End Turn control. Build 22 compiled and was installed on the developer's iPhone and iPad, but the previous build had a simulator battle-report test failure, and build 22 native layout and gesture interactions have not been runtime verified. The unsigned IPA requires signing or a compatible sideloading environment, and iOS 17 or later.
+The unsigned IPA can be re-signed for device use and requires iOS 17 or later. Engine checks passed for build/sell refunds, legacy saves, free starters and production. Build completed, but device gameplay is not verified.
 
-## Build the source
+## Build
 
-Install Xcode and XcodeGen, then run:
-
-```sh
-xcodegen generate
-open StrategicCommander.xcodeproj
-```
-
-Choose an iOS simulator or configure your own development signing in Xcode. The project includes its app icon, fighter artwork, planet artwork, and UI tests in `Sources`, `Art`, and `UITests`.
-
-## Controls in the released IPA
-
-Select an owned planet and use **Send Ships**, or drag from an owned planet to a destination. Select a fleet size, launch it, and end the turn to advance travel. The turn report shows arrivals and battle results. Battles use an animated replay; long replays can be skipped.
+Open StrategicCommander.xcodeproj in Xcode; for a device install configure your own signing team. XcodeGen may regenerate the project using project.yml. Run scripts/run-engine-checks.sh for the engine checks.
